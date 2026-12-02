@@ -5,16 +5,17 @@
 // [1]: https://github.com/rushsteve1/plug_cgi
 
 import envoy
-import gleam/io
-import gleam/int
+import gleam/bit_array
 import gleam/dict
-import gleam/list
-import gleam/string
-import gleam/result
-import gleam/option
 import gleam/http
 import gleam/http/request.{type Request, Request}
-import gleam/http/response.{type Response, Response}
+import gleam/http/response.{type Response}
+import gleam/int
+import gleam/io
+import gleam/list
+import gleam/option
+import gleam/result
+import gleam/string
 
 /// Load a CGI HTTP request and dispatch a response.
 ///
@@ -33,7 +34,7 @@ pub fn send_response(response: Response(String)) -> Nil {
   let s = response.status
   io.println("status: " <> int.to_string(s) <> " " <> status_phrase(s))
 
-  let l = string.byte_size(response.body)
+  let l = bit_array.byte_size(<<response.body:utf8>>)
   io.println("content-length: " <> int.to_string(l))
 
   list.each(response.headers, fn(header) {
